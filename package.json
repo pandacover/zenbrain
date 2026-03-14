@@ -1,0 +1,45 @@
+{
+  "name": "zenbrain",
+  "module": "src/index.ts",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./embedding-provider": {
+      "types": "./src/embedding-provider.ts",
+      "import": "./src/embedding-provider.ts",
+      "default": "./src/embedding-provider.ts"
+    }
+  },
+  "bin": {
+    "zenbrain": "src/cli.ts"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "scripts": {
+    "test": "bun test",
+    "mcp": "bun run src/cli.ts mcp",
+    "capture": "bun run src/cli.ts capture",
+    "query": "bun run src/cli.ts query"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@openrouter/ai-sdk-provider": "^2.3.1",
+    "ai": "^6.0.108",
+    "commander": "^14.0.1",
+    "consola": "^3.4.2",
+    "zenpreference": "file:../zenpreference",
+    "zenrag": "file:../zenrag",
+    "zod": "^4.1.11"
+  }
+}

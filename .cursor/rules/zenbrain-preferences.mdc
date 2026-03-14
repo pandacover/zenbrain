@@ -1,0 +1,32 @@
+---
+description: Use ZenBrain MCP for user preferences and recall
+alwaysApply: true
+---
+
+# ZenBrain for Preferences and Recall
+
+Always use ZenBrain MCP tools for any preference- or user-related queries, or when recalling stored context.
+
+## When to Use ZenBrain
+
+- **User preferences**: theme, packageManager, language, runtime, framework, style, conventions
+- **Recalling context**: when you need to remember what the user prefers or has stated
+- **Storing preferences**: when the user expresses a preference that should be remembered
+- **Knowledge recall**: when retrieving relevant stored knowledge for the current task
+
+## Available MCP Tools
+
+| Tool | Use when |
+|------|----------|
+| `brain_get_context` | Need combined knowledge + preferences for a query (preferred for most recall) |
+| `brain_recall_preference` | Semantic search over preferences only |
+| `brain_get_preference` | Look up a known key (e.g. `theme`, `packageManager`) |
+| `brain_store_preference` | User states a preference to remember |
+| `brain_retrieve` | Semantic search over knowledge only |
+| `brain_add_knowledge` | Add documents to the knowledge store |
+
+## Workflow
+
+1. **Before answering preference-related questions**: Call `brain_get_context` or `brain_recall_preference` with the query.
+2. **When the user states a preference**: Call `brain_store_preference` with key, value, and content.
+3. **When unsure about user context**: Call `brain_get_context` to retrieve relevant preferences and knowledge.
