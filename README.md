@@ -2,6 +2,8 @@
 
 An AI brain that combines [zenrag](https://github.com/pandacover/zenrag) and [zenpreference](https://github.com/pandacover/zenpreference) for knowledge retrieval and preference recall. Includes an MCP server and CLI.
 
+[![npm](https://img.shields.io/npm/v/zenbrain)](https://www.npmjs.com/package/zenbrain)
+
 ## Features
 
 - **Unified context** — Combines knowledge (RAG) and preferences in one `getContext` call
@@ -15,24 +17,21 @@ An AI brain that combines [zenrag](https://github.com/pandacover/zenrag) and [ze
 bun add zenbrain
 ```
 
+Set `OPENROUTER_API_KEY` in your environment for embeddings.
+
 ## Usage
 
 ```typescript
-import { createEmbeddingModel } from "@openrouter/ai-sdk-provider";
-import { ZenBrain } from "zenbrain";
+import { ZenBrain, createEmbeddingModel } from "zenbrain";
 
-const embeddingModel = createEmbeddingModel({
-  provider: "openrouter",
-  model: "openai/text-embedding-3-small",
-});
-
+const embeddingModel = createEmbeddingModel(); // uses OPENROUTER_API_KEY
 const brain = new ZenBrain({ embeddingModel });
 
 // Add knowledge
-await brain.rag.addDocuments([{ id: "1", content: "..." }]);
+await brain.addKnowledge(["Your document content here..."]);
 
 // Store preferences
-await brain.preferences.storePreference({
+await brain.storePreference({
   key: "packageManager",
   value: "bun",
   content: "Uses bun for package management",
